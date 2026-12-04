@@ -1,0 +1,107 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="school.student_list">
+      <field name="name">Estudientes</field>
+      <field name="model">school.student</field>
+      <field name="arch" type="xml">
+        <!-- <list  decoration-danger="nationality!=68" decoration-info="nationality==68"
+        editable="top"> -->
+        <list decoration-danger="age &lt; 18" decoration-info="age &gt; 17">
+          <field name="name" />
+          <field name="surname" />
+          <field name="gender" />
+          <field name="dni" />
+          <field name="age" avg="Media de las edades" />
+          <field name="nationality" />
+        </list>
+      </field>
+    </record>
+
+
+    <record model="ir.ui.view" id="school.student_form">
+      <field name="name">Estudientes formulario</field>
+      <field name="model">school.student</field>
+      <field name="arch" type="xml">
+        <form>
+          <header>
+            <field name="state" widget="statusbar" />
+
+          </header>
+          <div>
+            <button name="regenerar_passwd" class="oe_stat_button" type="object" icon="fa-user"
+              string="Resetear"></button>
+          </div>
+
+          <group>
+            <!--<group
+            invisible ="state &lt; '2'">-->
+            <group invisible="state != '2'">
+              <separator class="text-muted" string="Datos personales"></separator>
+              <field name="name" />
+              <field name="surname" />
+              <field name="gender" />
+              <field name="dni" />
+              <field name="level" />
+              <field name="photo" widget="image" />
+
+            </group>
+            <group>
+              <separator class="text-muted" string="Datos Academicos"></separator>
+              <field name="age" />
+              <field name="nationality" />
+              <field name="approved" widget="web-ribbon" />
+
+              <field name="state" />
+              <field name="password" />
+
+
+              <field name="note_ids" colspan="2" context="{'default_note': -1}">
+                <list>
+                  <field name="subject_id" />
+                  <field name="note" />
+                  <field name="level_subject" />
+
+                </list>
+                  <form>
+                    <group>
+                      <field name="level_subject"></field>
+                      <field name="subject_id" domain="[('level','=',student_level)]"></field>
+                      <field name="note"></field>
+                    </group>
+                  </form>
+
+              </field>
+            </group>
+          </group>
+        </form>
+      </field>
+    </record>
+
+  <record model="ir.ui.view" id="school.student_kanban">
+      <field name="name">Student kanban</field>
+      <field name="model">school.student</field>
+      <field name="arch" type="xml">
+          <kanban>
+              <templates>
+                  <t t-name="card" class="flex-row">
+                      <aside class="o_kanban_aside_full">
+                          <field name="photo" widget="image" options="{'img_class': 'object-fit-contain w-100 h-100'}" alt="Student Photo"/>
+                      </aside>
+                      <main class="ms-2">
+                          <div class="fw-bold fs-5">
+                              <a type="edit">
+                                  <field name="id"/> - <field name="name"/>
+                              </a>
+                          </div>
+                      </main>
+                  </t>
+              </templates>
+          </kanban>
+      </field>
+  </record>
+
+
+  </data>
+</odoo>
